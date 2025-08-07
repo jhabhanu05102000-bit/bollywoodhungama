@@ -1,0 +1,256 @@
+:root {
+    --primary: #2C3E50;
+    --secondary: #E74C3C;
+    --accent: #3498DB;
+    --success: #27AE60;
+    --warning: #F39C12;
+    --text: #ECF0F1;
+    --muted: #95A5A6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--primary);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: var(--secondary);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.btn {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-success {
+    background-color: var(--success);
+}
+
+.btn-warning {
+    background-color: var(--warning);
+}
+
+.btn-danger {
+    background-color: var(--secondary);
+}
+
+.movie-display {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    letter-spacing: 8px;
+    text-align: center;
+    margin: 30px 0;
+    min-height: 60px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.hangman-display {
+    text-align: center;
+    margin: 20px 0;
+    font-family: monospace;
+    white-space: pre;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.letters-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.letter-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: var(--text);
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.letter-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background-color: var(--accent);
+}
+
+.letter-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.letter-btn.correct {
+    background-color: var(--success);
+}
+
+.letter-btn.incorrect {
+    background-color: var(--secondary);
+}
+
+.message {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.message.success {
+    background-color: rgba(39, 174, 96, 0.2);
+    color: var(--success);
+}
+
+.message.warning {
+    background-color: rgba(243, 156, 18, 0.2);
+    color: var(--warning);
+}
+
+.message.error {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--secondary);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.stat {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+    border-radius: 5px;
+    min-width: 100px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.guessed-letters {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.keyboard-container {
+    margin-top: 30px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.bounce {
+    animation: bounce 0.5s ease;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .movie-display {
+        font-size: 1.5rem;
+        letter-spacing: 5px;
+    }
+    
+    .letter-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
